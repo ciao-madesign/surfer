@@ -23,15 +23,26 @@ Regola guida: la soluzione più semplice, gratuita e a basso rischio. Ordine di 
 | Un solo dominio con WizTrail | Nessun vincolo tecnico; pagine su percorsi propri | Decisione su percorso o sottodominio (sezione 6) |
 | Scalare | Cache CDN per chi guarda, limiti, archivio ripetibile | Misurare i comandi Redis con una gara vera; cache per istanza |
 
-## Piano dei profili dell'app (decisione del 25/11/2026)
-Ordine di lavoro: **B → C → A → D**.
-- **B · I tre ingressi.** Schermata iniziale con «segui una gara», «devi correre», «devi organizzare»; ricorda l'ultima scelta e ha un tasto per cambiare ruolo; un link di gara apre direttamente il ruolo giusto. Nessun account. Codice dell'app diviso in una schermata per ruolo.
-- **C · Spettatore.** Elenco delle gare seguite (link salvati), mappa live nell'app riusando `/live`, notifiche essenziali (partenza, checkpoint, arrivo, segnale perso). **Notifiche push con Firebase (confermato).** Servono: progetto Firebase, invio dal server, registrazione del telefono per gara, privacy aggiornata. Quelle tra corridori e di gruppo vengono dopo.
-- **A · Corridore: chiusura.** Test del nuovo ZIP, chiave di firma, prova su telefono reale, primo APK (guida: `docs/android-distribuzione.md`).
-- **D · Organizzatore.** Prima un ingresso comodo a `/gestisci` con il link salvato; l'app nativa per l'organizzatore dopo, con dati d'uso reali.
-- Per ogni funzione: sito e app danno la stessa esperienza (API, colori, font, testi); altrimenti la funzione è segnata «solo sito» o «solo app».
+## Piano dell'app (aggiornato l'11/12/2026)
+Nome definitivo: **Orme** (provvisorio solo per i controlli finali su store e marchio). Schermata iniziale a tre ingressi: **Gara / Allenamento-Escursione / Segui**, senza account, ricorda l'ultima scelta. L'organizzatore non è più un ingresso dell'app: usa il sito.
 
-**Regola di lavoro per i testi:** i testi visibili all'utente (etichette, messaggi, avvisi, privacy) non si decidono in autonomia: si propongono e li approva il responsabile prima di entrare nel codice.
+**Regola di lavoro per i testi:** i testi visibili all'utente (etichette, messaggi, avvisi, privacy) si propongono e li approva il responsabile prima di entrare nel codice.
+**Regola sito/app:** ogni funzione sta su entrambi, oppure è segnata «solo sito» / «solo app».
+
+Fatto sul branch di sviluppo (mai compilato né provato):
+- Tre ingressi con i testi approvati; elenco «Eventi» per chi segue (aggiunta da link/QR, visione in app, rimozione con conferma); schermata Allenamento/Escursione con avviso (senza funzioni); rinomina in Orme su app e sito (pacchetto `it.orme.live`); logo provvisorio.
+
+Prossimi passi, in ordine:
+1. **Prova di quello che c'è** in Android Studio (nuovo ZIP, sync, correzione di eventuali errori di compilazione, prova di ingressi ed Eventi).
+2. **Logo in Figma (obbligatorio, a carico del responsabile):** vedi `docs/logo-figma.md`.
+3. **Unione con il branch del coordinamento** (`claude/race-live-tracking-proposal-qq1pjm`, rinomina già fatta lì, pacchetto non toccato): un solo passaggio, con il via libera del responsabile, per evitare conflitti. Poi avvisare l'altra sessione.
+4. **Server per Allenamento ed Escursione:** attività con una sola persona, scadenza 12 ore prolungabile, «Termina» che cancella tutto, invio meno frequente (allenamento ~10 s/30 s, escursione ~60 s/2 min), GPX facoltativo, quota e coordinate, zona privata in allenamento. Testi da approvare. Vedi `docs/proposta-attivita.md` (sul branch del coordinamento).
+5. **Flusso nell'app per l'Allenamento**, poi l'Escursione; prova di 3 ore a schermo spento.
+6. **Sito:** pagina di avvio dell'attività, pagina live adattata, privacy e condizioni aggiornate.
+7. **Notifiche Firebase** per chi segue (partenza, checkpoint, arrivo, segnale perso; rientro in ritardo) e «prolunga» nell'app.
+8. **Chiusura per la pubblicazione:** chiave di firma, primo APK, prova su telefono vero, Play Store (`docs/android-distribuzione.md`). Il pacchetto non si cambia più dopo la pubblicazione.
+
+Da decidere: dominio nuovo (probabilmente `orme.it` o `orme.live`, non ancora comprato; fino ad allora `surfer-eta.vercel.app`); controllo marchio e nome sugli store; Organizzatore nell'app (dopo, con dati d'uso reali; per ora ingresso comodo a `/gestisci`, solo se serve).
 
 ## Fase 7: stato
 Fatto:
