@@ -66,7 +66,7 @@ Sorgenti in `public/js/config.js`: Esri World Imagery e OpenTopoMap con attribuz
 Il simbolo è un cerchio con anello bianco, alone turchese e una freccia che indica la direzione, come il cursore di posizione di un telefono. Ha due stati: a riposo (freccia a 45°, usato ovunque) e orientato (freccia in alto, per le animazioni). Il wordmark usa Krona One. Tutti i file (varianti scure a colori, bianca e turchese, app icon, favicon, immagine per i social, animazione SVG) sono in `public/brand/`; aprendo `public/brand/index.html` si vedono insieme. Nel sito `public/logo-orme.svg`, `favicon.svg`, `apple-touch-icon.png` e `og-image.png` sono la versione a colori a riposo. Nel footer resta il simbolo bianco di WizTrail (`public/logo-mark.svg`).
 
 ## Stato
-- Provati con test automatici: API, gare multi-utente, link e scadenze, checkpoint, statistiche, filtri GPS, archivio, report, consenso, cancellazione, limiti (63 test).
+- Provati con test automatici: API, gare multi-utente, link e scadenze, checkpoint, statistiche, filtri GPS, archivio, report, consenso, cancellazione, limiti (66 test).
 - Provato sul campo: Overland su iPhone (oltre 3 ore, stabile), prima dell'introduzione del consenso.
 - Da verificare: consenso con Overland su iPhone, archivio su Neon con una gara vera, mappe e meteo in produzione con la CSP, Android.
 
