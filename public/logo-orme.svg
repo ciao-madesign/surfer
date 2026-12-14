@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192" role="img" aria-label="Orme · Live">
-<path d="M140 48C100 24 44 44 56 84C66 116 134 106 142 142C150 176 88 176 48 150" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="140" cy="48" r="14" fill="#4fd1c5"/>
-<circle cx="48" cy="150" r="14" fill="#4fd1c5"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none" role="img" aria-label="Orme"><circle class="halo" cx="60" cy="60" r="54.44" fill="#16B8B0" fill-opacity="0.2"/><circle cx="60" cy="60" r="36" fill="#FFFFFF"/><circle cx="60" cy="60" r="30" fill="#16B8B0"/><g class="arrow" transform="rotate(45 60 60)"><path d="M75 24L60 12L45 24C49.74 22.62 54.77 21.88 60 21.88C65.23 21.88 70.27 22.62 75 24Z" fill="#16B8B0"/></g></svg>

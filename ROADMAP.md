@@ -23,6 +23,27 @@ Regola guida: la soluzione più semplice, gratuita e a basso rischio. Ordine di 
 | Un solo dominio con WizTrail | Nessun vincolo tecnico; pagine su percorsi propri | Decisione su percorso o sottodominio (sezione 6) |
 | Scalare | Cache CDN per chi guarda, limiti, archivio ripetibile | Misurare i comandi Redis con una gara vera; cache per istanza |
 
+## Piano dell'app (aggiornato l'11/12/2026)
+Nome definitivo: **Orme** (provvisorio solo per i controlli finali su store e marchio). Schermata iniziale a tre ingressi: **Gara / Allenamento-Escursione / Segui**, senza account, ricorda l'ultima scelta. L'organizzatore non è più un ingresso dell'app: usa il sito.
+
+**Regola di lavoro per i testi:** i testi visibili all'utente (etichette, messaggi, avvisi, privacy) si propongono e li approva il responsabile prima di entrare nel codice.
+**Regola sito/app:** ogni funzione sta su entrambi, oppure è segnata «solo sito» / «solo app».
+
+Fatto sul branch di sviluppo (mai compilato né provato):
+- Tre ingressi con i testi approvati; elenco «Eventi» per chi segue (aggiunta da link/QR, visione in app, rimozione con conferma); schermata Allenamento/Escursione con avviso (senza funzioni); rinomina in Orme su app e sito (pacchetto `it.orme.live`); logo provvisorio.
+
+Prossimi passi, in ordine:
+1. **Prova di quello che c'è** in Android Studio (nuovo ZIP, sync, correzione di eventuali errori di compilazione, prova di ingressi ed Eventi).
+2. **Logo in Figma (obbligatorio, a carico del responsabile):** vedi `docs/logo-figma.md`.
+3. **Unione con il branch del coordinamento** (`claude/race-live-tracking-proposal-qq1pjm`, rinomina già fatta lì, pacchetto non toccato): un solo passaggio, con il via libera del responsabile, per evitare conflitti. Poi avvisare l'altra sessione.
+4. **Server per Allenamento ed Escursione:** attività con una sola persona, scadenza 12 ore prolungabile, «Termina» che cancella tutto, invio meno frequente (allenamento ~10 s/30 s, escursione ~60 s/2 min), GPX facoltativo, quota e coordinate, zona privata in allenamento. Testi da approvare. Vedi `docs/proposta-attivita.md` (sul branch del coordinamento).
+5. **Flusso nell'app per l'Allenamento**, poi l'Escursione; prova di 3 ore a schermo spento.
+6. **Sito:** pagina di avvio dell'attività, pagina live adattata, privacy e condizioni aggiornate.
+7. **Notifiche Firebase** per chi segue (partenza, checkpoint, arrivo, segnale perso; rientro in ritardo) e «prolunga» nell'app.
+8. **Chiusura per la pubblicazione:** chiave di firma, primo APK, prova su telefono vero, Play Store (`docs/android-distribuzione.md`). Il pacchetto non si cambia più dopo la pubblicazione.
+
+Da decidere: dominio nuovo (probabilmente `orme.it` o `orme.live`, non ancora comprato; fino ad allora `surfer-eta.vercel.app`); controllo marchio e nome sugli store; Organizzatore nell'app (dopo, con dati d'uso reali; per ora ingresso comodo a `/gestisci`, solo se serve).
+
 ## Fase 7: stato
 Fatto:
 - Dati live dietro un'interfaccia (`server/repo.js`): nessun comando Redis nell'handler; suite di conformità comune per repo e archivio (`tests/conformance.test.js`).
@@ -56,7 +77,7 @@ Orme è oggi gratuito e senza scopo di lucro. Prima di un uso commerciale: lasci
 Primo passo realizzato: iscrizione autonoma con link (`/iscriviti`), fino a 20 corridori, consenso nell'iscrizione. Da provare su telefoni veri e da far rivedere a un legale prima di aprirla al pubblico; misurare il consumo Redis con una gara vera. Valutazione e piano in `docs/proposta-gare-aperte.md`. Rimandati: pubblicità, Garmin, app nostra, Cloudflare, gruppi, mappa pubblica.
 
 ## Altre attività
-- Logo: il simbolo attuale è provvisorio. Per sostituirlo basta cambiare `public/logo-orme.svg`, `public/favicon.svg`, `public/apple-touch-icon.png` (180 px) e `public/og-image.png` (1200×630).
+- Logo: nuovo simbolo applicato al sito e all'icona Android (file in `public/brand/`). Da fare: icona iPhone, schermata di avvio animata e uso dell'animazione nell'app.
 - Landing: controllare le foto su telefono e computer; decidere se usare la foto dell'escursione; demo con percorso e checkpoint di esempio (citare l'organizzatore del tracciato o chiedere il permesso).
 - Checkpoint scelti direttamente sulla mappa.
 - Allenamento ed Escursione (un solo corridore, dati cancellati a fine attività o dopo 12 ore, prolungabili) e cambio di nome: piano e impatti in `docs/proposta-attivita.md`.

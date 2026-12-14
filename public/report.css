@@ -2,6 +2,7 @@
 header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
 .brand{display:flex;align-items:center;gap:10px;color:var(--wt-ink);text-decoration:none;font-weight:600}
 .brand img{width:32px;height:32px;border-radius:8px}
+.brand img.wm{width:auto;height:30px;border-radius:0}
 .eyebrow{text-transform:uppercase;letter-spacing:var(--wt-track-eyebrow);font-size:var(--wt-size-micro);color:var(--wt-teal)}
 h1{font-size:var(--wt-size-h1);line-height:var(--wt-lh-tight);margin:6px 0 10px}
 h2{font-size:var(--wt-size-h3);text-transform:uppercase;letter-spacing:var(--wt-track-eyebrow);color:var(--wt-muted);margin:28px 0 10px}
