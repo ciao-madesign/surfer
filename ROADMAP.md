@@ -94,7 +94,7 @@ Rimandato (con motivo):
 - Sostituire il contatto con una casella dedicata (oggi ciao.madesign@gmail.com).
 - Far rivedere privacy, condizioni e `docs/pre-dpia.md` da un legale o DPO.
 - Rivalutare le licenze delle mappe (Esri, OpenTopoMap) e i limiti dei servizi gratuiti.
-- Confermare l'opacità della trama di sfondo (`public/css/app.css`, oggi 9%; trama rifatta senza giunture il 14/12).
+- Confermare l'opacità della trama di sfondo (`public/css/app.css`, oggi 6%; trama rifatta senza giunture e alleggerita il 14/12).
 - Cambiando dominio: aggiornare canonical, `og:url`, `og:image`, sitemap, robots e dati strutturati.
 
 ## Prima di un eventuale uso commerciale
