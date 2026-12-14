@@ -33,7 +33,7 @@ function preview() {
   const W = 600, H = 72, span = Math.max(1, max - min);
   const pts = ele.map((e, i) => `${((d[i] / total) * W).toFixed(1)},${(H - 2 - ((e - min) / span) * (H - 6)).toFixed(1)}`);
   const svg = $('pv-prof'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
-  svg.innerHTML = `<path d="M0,${H} L${pts.join(' L')} L${W},${H}Z" fill="rgba(79,209,197,.2)" stroke="#4fd1c5" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
+  svg.innerHTML = `<path d="M0,${H} L${pts.join(' L')} L${W},${H}Z" fill="rgba(22,184,176,.2)" stroke="#16b8b0" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
   $('preview').style.display = 'block';
 }
 

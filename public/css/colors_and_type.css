@@ -15,9 +15,9 @@
   --wt-border:  #2a394d;   /* dividers, input borders */
 
   /* ── Brand accent — teal ────────────────────────────────── */
-  --wt-teal:      #4fd1c5;   /* primary accent */
-  --wt-teal-200:  #81e6d9;   /* hover / highlight */
-  --wt-teal-700:  #2a9d8f;   /* pressed / deeper */
+  --wt-teal:      #16b8b0;   /* primary accent (logo Orme) */
+  --wt-teal-200:  #6fdad5;   /* hover / highlight */
+  --wt-teal-700:  #0e8c86;   /* pressed / deeper */
   --wt-teal-deep: #002b2b;   /* on-teal text, dark anchor */
   --wt-teal-tint: color-mix(in oklab, var(--wt-teal) 8%, transparent);
 

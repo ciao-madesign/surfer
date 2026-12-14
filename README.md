@@ -62,8 +62,8 @@ npm run dev       # ADMIN_KEY=dev, archivio in memoria, http://localhost:3000
 ## Mappe e licenze (da rivalutare prima di aprire a molti utenti)
 Sorgenti in `public/js/config.js`: Esri World Imagery e OpenTopoMap con attribuzione, rilievo AWS Terrain Tiles, meteo Open-Meteo (CC BY 4.0, uso non commerciale). Vercel Hobby: solo uso non commerciale. Orme è oggi gratuito e senza scopo di lucro; prima di un uso commerciale vedi `ROADMAP.md`.
 
-## Logo (provvisorio)
-`public/logo-orme.png`: logo provvisorio «orme» (cinque impronte con artigli, l'ultima verde acqua), da rifare in vettoriale con Figma (vedi `ROADMAP.md`). Nel footer resta il simbolo bianco di WizTrail (`public/logo-mark.svg`).
+## Logo
+Il simbolo è un cerchio con anello bianco, alone turchese e una freccia che indica la direzione, come il cursore di posizione di un telefono. Ha due stati: a riposo (freccia a 45°, usato ovunque) e orientato (freccia in alto, per le animazioni). Il wordmark usa Krona One. Tutti i file (varianti scure a colori, bianca e turchese, app icon, favicon, immagine per i social, animazione SVG) sono in `public/brand/`; aprendo `public/brand/index.html` si vedono insieme. Nel sito `public/logo-orme.svg`, `favicon.svg`, `apple-touch-icon.png` e `og-image.png` sono la versione a colori a riposo. Nel footer resta il simbolo bianco di WizTrail (`public/logo-mark.svg`).
 
 ## Stato
 - Provati con test automatici: API, gare multi-utente, link e scadenze, checkpoint, statistiche, filtri GPS, archivio, report, consenso, cancellazione, limiti (63 test).

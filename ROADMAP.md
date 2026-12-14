@@ -77,9 +77,11 @@ Orme è oggi gratuito e senza scopo di lucro. Prima di un uso commerciale: lasci
 Primo passo realizzato: iscrizione autonoma con link (`/iscriviti`), fino a 20 corridori, consenso nell'iscrizione. Da provare su telefoni veri e da far rivedere a un legale prima di aprirla al pubblico; misurare il consumo Redis con una gara vera. Valutazione e piano in `docs/proposta-gare-aperte.md`. Rimandati: pubblicità, Garmin, app nostra, Cloudflare, gruppi, mappa pubblica.
 
 ## Altre attività
-- **Logo (passo obbligatorio, da fare):** il logo attuale è l'immagine fornita dal responsabile (5 impronte con artigli + scritta «orme», icona bianca arrotondata), usata così com'è come soluzione provvisoria. Va creato in Figma un logo migliore, partendo da quella base: vettoriale, con versione solo impronte per favicon e intestazioni piccole, versione completa per icone, e immagine di condivisione. Dettagli, versioni e file da sostituire in `docs/logo-figma.md`. Poi sostituire `public/logo-orme.png`, `public/favicon.png`, `public/apple-touch-icon.png` (180 px), `public/og-image.png` (1200×630) e le immagini dell'app Android (`android/app/src/main/res/drawable-nodpi/`).
+- Logo: nuovo simbolo applicato al sito e all'icona Android (file in `public/brand/`). Da fare: icona iPhone, schermata di avvio animata e uso dell'animazione nell'app.
 - Landing: controllare le foto su telefono e computer; decidere se usare la foto dell'escursione; demo con percorso e checkpoint di esempio (citare l'organizzatore del tracciato o chiedere il permesso).
 - Checkpoint scelti direttamente sulla mappa.
+- Allenamento ed Escursione (un solo corridore, dati cancellati a fine attività o dopo 12 ore, prolungabili) e cambio di nome: piano e impatti in `docs/proposta-attivita.md`.
+- Più avanti: creazione ufficiale di un design system completo (colori, tipografia, componenti, testi), unico per sito e app Android (e iOS in futuro), così i canali restano allineati. Oggi si usano i valori di WizTrail in `public/css/colors_and_type.css`.
 - Android a schermo spento: app nativa in `android/` (provata su emulatore: collegamento, consenso, invio e `/live` ok; manca la prova su telefono reale). Da fare: prova sul campo, link verificati, distribuzione (Play Store o APK).
 - Profilo con chiave (scade dopo 90 giorni senza accesso, massimo 1 anno) o con email (conferma dopo 1 anno, eliminazione a 1 anno + 60 giorni) e dashboard «Le mie gare»: sul database solo tempi, statistiche e, per i profili, il percorso.
 
@@ -87,7 +89,7 @@ Primo passo realizzato: iscrizione autonoma con link (`/iscriviti`), fino a 20 c
 Obiettivo: evitare due domini separati.
 - Strada consigliata: stesso dominio, due progetti Vercel. WizTrail inoltra a Orme un percorso (regola di rinvio); i due progetti si pubblicano separatamente.
 - Alternativa: un solo progetto Vercel. Più ordinato, ma sul piano gratuito c'è un limite di funzioni serverless e vanno fusi archivi e attività programmate.
-- Da decidere prima del lancio (i link già condivisi non devono rompersi): percorso (`/surfer/…`) oppure sottodominio, e dominio proprio al posto di `wiz-trail.vercel.app`.
+- Da decidere prima del lancio (i link già condivisi non devono rompersi): percorso (`/orme/…`) oppure sottodominio, e dominio proprio al posto di `wiz-trail.vercel.app`.
 
 ## Decisioni prese
 - Distribuzione dell'app Android (25/11/2026): ad altri utenti, non solo uso personale. Strada: Play Store (test chiuso, poi produzione) e, in parallelo, APK scaricabile dal sito. Guida in `docs/android-distribuzione.md`. La chiave di firma resta fuori dal repository e va conservata in più copie. Link che aprono direttamente l'app: dopo aver fissato firma e dominio.

@@ -5,10 +5,10 @@ App nativa per il corridore: invia la posizione GPS a Orme anche a schermo spent
 > **Provata su emulatore (25/11/2026)**: compila (serve JDK 17 per Gradle), collegamento, consenso, invio dei punti e visualizzazione in `/live` funzionano. **Non ancora provata su telefono reale**: schermo spento a lungo, rete assente, risparmio energetico, batteria.
 
 ## Struttura (fase B)
-- `HomeActivity`: scelta del ruolo (Spettatore, Runner, Organizzatore); ricorda l'ultima scelta e la riapre da sola. «Torna alla scelta» è in ogni schermata di ruolo.
-- `RunnerActivity`: il corridore (collegamento, consenso, condivisione). Un link `/track` lo apre direttamente.
-- `ViewerActivity` (fase C, prima parte): elenco «Eventi»; si aggiunge da link incollato, QR o aprendo un link `/live`; si rimuove con il cestino rosso (con conferma). `EventActivity` mostra la gara dentro l'app (pagina `/live` del sito in una vista web, limitata al nostro dominio). Le notifiche (Firebase) sono la seconda parte della fase C.
-- `OrganizerActivity`: per ora solo titolo e ritorno alla scelta (fase D); il link `/gestisci` si apre ancora nel browser.
+- `HomeActivity`: scelta dell'ingresso (Gara, Allenamento / Escursione, Segui); ricorda l'ultima scelta e la riapre da sola. «Torna alla scelta» è in ogni schermata di ruolo.
+- `RunnerActivity` (ingresso «Gara»): il corridore (collegamento, consenso, condivisione). Un link `/track` lo apre direttamente.
+- `ViewerActivity` (ingresso «Segui»; fase C, prima parte): elenco «Eventi»; si aggiunge da link incollato, QR o aprendo un link `/live`; si rimuove con il cestino rosso (con conferma). `EventActivity` mostra la gara dentro l'app (pagina `/live` del sito in una vista web, limitata al nostro dominio). Le notifiche (Firebase) sono la seconda parte della fase C.
+- `TrainActivity` (ingresso «Allenamento / Escursione»): per ora solo scelta della modalità e avviso, senza funzioni. `OrganizerActivity`: non più raggiungibile dalla schermata iniziale; l'organizzatore usa il sito (`/gestisci`).
 - `BaseActivity`: grafica comune; `Role`: ruolo salvato; testi della schermata iniziale in `res/values/strings.xml`.
 
 ## Come funziona (corridore)
@@ -28,5 +28,6 @@ Schermo spento 30 minuti, galleria/tunnel senza rete e ripristino, risparmio ene
 
 ## Passi successivi
 - Dominio: il link è agganciato a `surfer-eta.vercel.app` (`AndroidManifest.xml`); cambiando dominio va aggiornato.
+- Pacchetto: `it.orme.live` (rinominato da `it.surfer.live` prima della registrazione sullo store; dopo la pubblicazione non si cambia più).
 - Link verificati (apertura diretta senza scelta): servono `/.well-known/assetlinks.json` e `android:autoVerify`, dopo aver fissato la firma dell'app.
 - Icona definitiva, pubblicazione su Play Store o APK dal sito.

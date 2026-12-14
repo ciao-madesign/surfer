@@ -49,8 +49,21 @@ class RunnerActivity : BaseActivity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
+<<<<<<<< HEAD:android/app/src/main/java/it/orme/live/RunnerActivity.kt
         setupScreen()
         Role.set(this, Role.RUNNER)
+========
+        root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(24), dp(20), dp(28)) }
+        setContentView(ScrollView(this).apply { addView(root); isFillViewport = true; setBackgroundColor(col(R.color.bg)) })
+        // intestazione: logo + etichetta
+        LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            addView(ImageView(this@MainActivity).apply { setImageResource(R.drawable.logo_mark) })
+            addView(TextView(this@MainActivity).apply {
+                text = "ORME · LIVE"; textSize = 12f; typeface = mono; letterSpacing = 0.18f; setTextColor(col(R.color.teal)); setPadding(dp(12), 0, 0, 0)
+            })
+        }.add(0)
+>>>>>>>> origin/claude/lucid-johnson-9gk0d1:android/app/src/main/java/it/orme/live/MainActivity.kt
         title = tv("Orme Live", 30f, R.color.ink, 600).add(18)
         dot = box(col(R.color.faint), 0, 50).apply { setSize(dp(10), dp(10)); shape = GradientDrawable.OVAL }
         status = tv("", 16f, R.color.ink).apply { setCompoundDrawablesRelativeWithIntrinsicBounds(dot, null, null, null); compoundDrawablePadding = dp(10); gravity = Gravity.CENTER_VERTICAL }.add(6)
