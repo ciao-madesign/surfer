@@ -97,6 +97,23 @@ Rimandato (con motivo):
 - Confermare l'opacità della trama di sfondo (`public/css/app.css`, oggi 6%; trama rifatta senza giunture e alleggerita il 14/12).
 - Cambiando dominio: aggiornare canonical, `og:url`, `og:image`, sitemap, robots e dati strutturati.
 
+## Prima di pubblicare su Google Play
+Da `docs/playbook-play-store.md` (ricavato dalla pubblicazione di Adapta, 14/12/2026), adattato a Orme: l'app è nativa, quindi non servono Bubblewrap né manifest PWA. Il resto di `docs/android-distribuzione.md` (chiave, APK, scheda) resta valido. I punti **[verificare]** vanno controllati nella Play Console, perché le regole di Google cambiano.
+
+1. **Nome del pacchetto**: `it.orme.live` (già in `android/app/build.gradle.kts`). Deve coincidere con quello scelto alla creazione dell'app in Play Console e **non si cambia più** dopo la pubblicazione. Se il dominio definitivo cambia, il pacchetto non cambia.
+2. **Chiave di firma** fuori dal repository, in due copie, con password annotate. Con Play App Signing la tua è solo di caricamento.
+3. **Telefono vero**: provare l'APK firmato (non solo da Android Studio) prima di caricare: tre ingressi, Eventi, tracking a schermo spento per almeno 3 ore.
+4. **Build**: JDK 17; se Gradle dice «Could not reserve enough space», impostare `org.gradle.jvmargs=-Xmx768m` in `~/.gradle/gradle.properties`.
+5. **Link verificati**: servire `/.well-known/assetlinks.json` con 200 **senza redirect**, con pacchetto e SHA-256 della chiave di caricamento. Dopo il primo caricamento in Play, aggiungere (senza sostituire) anche la SHA-256 di «Firma dell'app» (Play Console → Configurazione → Integrità dell'app). Senza, `/track` e `/live` non si aprono nell'app.
+6. **Pagina pubblica di cancellazione dati** raggiungibile senza accesso (`/cancella-dati`, da creare): come il corridore cancella i propri dati (pagina `/track`, «Cancella i miei dati»), come l'organizzatore elimina la gara, contatto per le richieste, scadenze automatiche. Serve l'indirizzo nella sezione «Sicurezza dei dati». Testi da proporre e far approvare.
+7. **Revisori senza account**: l'app non ha accesso con credenziali. Nella dichiarazione «Accesso all'app» spiegare come provarla e tenere pronti, per tutta la revisione, un link di gara di prova attivo e un link di iscrizione (o la demo `/demo`); verificarli il giorno dell'invio.
+8. **Dichiarazioni «Contenuti dell'app»**: norme sulla privacy (indirizzo definitivo), accesso all'app, annunci (nessuno), classificazione dei contenuti, pubblico di destinazione (coerente con «almeno 14 anni o genitore»; decidere con la revisione legale), contenuti degli utenti, ID pubblicità (non usato), funzionalità finanziarie (nessuna), funzionalità di salute (valutare per Allenamento/Escursione), **Sicurezza dei dati** (posizione precisa, nome; condivisa con chi ha il link; cancellazione).
+9. **Posizione**: l'app usa un servizio in primo piano di tipo posizione, non `ACCESS_BACKGROUND_LOCATION`: tenerlo così (è la strada più semplice per la revisione). Preparare la spiegazione per `FOREGROUND_SERVICE_LOCATION` ed eventuale video.
+10. **Scheda dello store**: nome (max 30), descrizione breve (max 80), completa (max 4000), icona 512×512, immagine in primo piano 1024×500, almeno 4 screenshot 9:16 (almeno 1080 px) **[verificare il minimo]**. Testi da proporre e far approvare.
+11. **Test chiuso** (obbligatorio per i nuovi account personali): release con l'AAB, Play App Signing, note di rilascio, paesi, elenco tester (email Gmail) ed email per i commenti. Minimo e durata **[verificare]**: a memoria 12 tester per 14 giorni consecutivi, con l'app installata. Poi richiesta di accesso alla produzione.
+12. **Prima di inviare**: compilare tutte le dichiarazioni (una mancanza blocca la pubblicazione) e inviare le modifiche per la revisione.
+13. **Facoltativo**: download diretto dell'APK dal sito con una repo a parte per le Release (asset `app.apk`, link `releases/latest/download/app.apk`), `versionCode` crescente a ogni versione.
+
 ## Prima di un eventuale uso commerciale
 Orme è oggi gratuito e senza scopo di lucro. Prima di un uso commerciale: lasciare Vercel Hobby (solo uso non commerciale), passare a un piano Open-Meteo commerciale o ad altra fonte meteo, rifare la verifica delle licenze delle mappe e aggiornare condizioni e privacy.
 
