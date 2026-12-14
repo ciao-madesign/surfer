@@ -49,7 +49,7 @@ function addCourse() {
   if (!m.getSource('route')) m.addSource('route', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: coords } } });
   if (!m.getLayer('route-casing')) {   // bordo scuro sottile: il percorso resta leggibile anche sul satellite
     m.addLayer({ id: 'route-casing', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#0a0f14', 'line-width': 7, 'line-opacity': .7 } });
-    m.addLayer({ id: 'route-line', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#4fd1c5', 'line-width': 4 } });
+    m.addLayer({ id: 'route-line', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#16b8b0', 'line-width': 4 } });
   }
 }
 function initMap() {
@@ -110,7 +110,7 @@ function drawProfile() {
   const pts = idx.map((i) => [x(c.cum[i]), y(c.points[i][2])]);
   const NS = 'http://www.w3.org/2000/svg', mk = (t, a) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
   svg.replaceChildren(
-    mk('path', { d: `M${pad},${H} L${pts.map((p) => p.join(',')).join(' L')} L${W - pad},${H}Z`, fill: 'rgba(79,209,197,.25)', stroke: '#4fd1c5', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }),
+    mk('path', { d: `M${pad},${H} L${pts.map((p) => p.join(',')).join(' L')} L${W - pad},${H}Z`, fill: 'rgba(22,184,176,.25)', stroke: '#16b8b0', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }),
     ...state.course.checkpoints.map((cp) => mk('line', { x1: x(cp.km), x2: x(cp.km), y1: 0, y2: H, stroke: '#a8b3c2', 'stroke-dasharray': '3 3', 'vector-effect': 'non-scaling-stroke' })),
     ...(state.live?.participants ?? []).filter((p) => p.distKm != null).map((p) =>
       mk('line', { x1: x(p.distKm), x2: x(p.distKm), y1: 0, y2: H, stroke: p.color, 'stroke-width': 3, 'vector-effect': 'non-scaling-stroke' })));
