@@ -21,5 +21,6 @@ Schermo spento 30 minuti, galleria/tunnel senza rete e ripristino, risparmio ene
 
 ## Passi successivi
 - Dominio: il link è agganciato a `surfer-eta.vercel.app` (`AndroidManifest.xml`); cambiando dominio va aggiornato.
+- Pacchetto: `it.orme.live` (rinominato da `it.surfer.live` prima della registrazione sullo store; dopo la pubblicazione non si cambia più).
 - Link verificati (apertura diretta senza scelta): servono `/.well-known/assetlinks.json` e `android:autoVerify`, dopo aver fissato la firma dell'app.
 - Icona definitiva, pubblicazione su Play Store o APK dal sito.

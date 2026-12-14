@@ -1,4 +1,4 @@
-package it.surfer.live
+package it.orme.live
 
 import android.app.*
 import android.content.Context
@@ -52,7 +52,7 @@ class TrackingService : Service(), LocationListener {
             .setContentIntent(open).setOngoing(true).build()
         if (Build.VERSION.SDK_INT >= 29) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION) else startForeground(1, n)
 
-        wake = (getSystemService(POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "surfer:track").apply { acquire(14 * 3600_000L) }
+        wake = (getSystemService(POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "orme:track").apply { acquire(14 * 3600_000L) }
         lm = getSystemService(LocationManager::class.java)
         try { lm!!.requestLocationUpdates(LocationManager.GPS_PROVIDER, 5000L, 5f, this, Looper.getMainLooper()) }
         catch (e: SecurityException) { message = "Permesso di posizione mancante."; stopSelf(); return START_NOT_STICKY }
