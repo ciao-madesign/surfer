@@ -2,6 +2,33 @@
 
 Regola guida: la soluzione più semplice, gratuita e a basso rischio. Ordine di priorità: privacy e sicurezza, flussi, modularità e portabilità, integrazioni.
 
+## Beta: a che punto siamo (14/12/2026)
+`main` contiene tutto: sito, server, marchio (logo, wordmark animato, colori `#16B8B0`, `public/brand/`), app Android (pacchetto `it.orme.live`) e documenti. Test: 66/66. Verifica di coerenza fatta da un revisore indipendente: nessun punto bloccante.
+
+**Bloccanti, a carico del responsabile**
+1. Compilare e provare l'app Android in Android Studio (sync, errori, tre ingressi, Eventi), poi prova su telefono vero a schermo spento (almeno 3 ore).
+2. Chiave di firma (keystore, fuori dal repo), primo APK, account Play Store per il test chiuso (`docs/android-distribuzione.md`).
+3. Prove sul campo: iPhone con Overland dopo l'introduzione del consenso; Android con Traccar Client (OwnTracks e GPSLogger mai provati, restano solo nei documenti).
+4. Revisione legale di privacy, condizioni e `docs/pre-dpia.md`, prima di aprire le iscrizioni al pubblico.
+5. Contatto: sostituire `ciao.madesign@gmail.com` con una casella dedicata.
+
+**Da decidere prima della beta**
+6. Dominio definitivo (`orme.it` o `orme.live`, non comprati). Oggi sito, app e immagine social usano `surfer-eta.vercel.app`; cambiarlo dopo la pubblicazione rompe i link condivisi.
+7. Controlli su nome, marchio, store e profili social.
+8. Regione di Upstash, conservazione di log e backup, licenze delle mappe, Vercel Hobby (solo uso non commerciale).
+9. Opacità della trama di sfondo (`public/css/app.css`, oggi 9%).
+
+**Funzioni non ancora fatte**
+10. Allenamento ed Escursione: server (attività con una sola persona, scadenza 12 ore, «Termina» che cancella tutto), pagina del sito per avviarle, pagina live adattata, testi legali. Nell'app c'è solo la schermata con l'avviso. Se non basta, rimandare dopo la beta.
+11. Notifiche (Firebase) e link verificati `/track` e `/live` aperti nell'app (`assetlinks.json`).
+12. Home e testi del sito: oggi parlano solo di gare, senza app, iscrizione autonoma e altre app di tracciamento. Testi da proporre e far approvare prima.
+
+**Marchio e rifiniture**
+13. Icona iPhone e rinomina del progetto iOS (cartella e target ancora `TrailTrack`).
+14. Decidere se `logo_mark.xml` dell'app deve somigliare al logo ufficiale.
+15. Eliminare le bozze del logo in `docs/brand/`.
+16. Usare l'animazione del logo nell'app (schermata di avvio).
+
 ## Fatto (audit di novembre 2026, fasi 0–6)
 - Ritocchi UX e accessibilità; validazioni, regione UE, attribuzione meteo; segreto del report dedicato.
 - Dati live: storico più lungo, invii non sovrapposti, stima d'arrivo sospesa dopo 3 minuti senza segnale, «Ultimo segnale» per corridore, tessere ridotte.
@@ -34,8 +61,8 @@ Fatto sul branch di sviluppo (mai compilato né provato):
 
 Prossimi passi, in ordine:
 1. **Prova di quello che c'è** in Android Studio (nuovo ZIP, sync, correzione di eventuali errori di compilazione, prova di ingressi ed Eventi).
-2. **Logo in Figma (obbligatorio, a carico del responsabile):** vedi `docs/logo-figma.md`.
-3. **Unione con il branch del coordinamento** (`claude/race-live-tracking-proposal-qq1pjm`, rinomina già fatta lì, pacchetto non toccato): un solo passaggio, con il via libera del responsabile, per evitare conflitti. Poi avvisare l'altra sessione.
+2. ~~Logo in Figma~~ **Fatto (14/12/2026):** logo, wordmark in Krona One, varianti scure e animazione in Figma e in `public/brand/`; applicati a sito e app.
+3. ~~Unione con il branch del coordinamento~~ **Fatto (14/12/2026):** tutti i rami uniti in `main` con la PR #4; pacchetto `it.orme.live`.
 4. **Server per Allenamento ed Escursione:** attività con una sola persona, scadenza 12 ore prolungabile, «Termina» che cancella tutto, invio meno frequente (allenamento ~10 s/30 s, escursione ~60 s/2 min), GPX facoltativo, quota e coordinate, zona privata in allenamento. Testi da approvare. Vedi `docs/proposta-attivita.md` (sul branch del coordinamento).
 5. **Flusso nell'app per l'Allenamento**, poi l'Escursione; prova di 3 ore a schermo spento.
 6. **Sito:** pagina di avvio dell'attività, pagina live adattata, privacy e condizioni aggiornate.
@@ -67,7 +94,7 @@ Rimandato (con motivo):
 - Sostituire il contatto con una casella dedicata (oggi ciao.madesign@gmail.com).
 - Far rivedere privacy, condizioni e `docs/pre-dpia.md` da un legale o DPO.
 - Rivalutare le licenze delle mappe (Esri, OpenTopoMap) e i limiti dei servizi gratuiti.
-- Confermare l'opacità della trama di sfondo (`public/css/app.css`, oggi 9%).
+- Confermare l'opacità della trama di sfondo (`public/css/app.css`, oggi 6%; trama rifatta senza giunture e alleggerita il 14/12).
 - Cambiando dominio: aggiornare canonical, `og:url`, `og:image`, sitemap, robots e dati strutturati.
 
 ## Prima di un eventuale uso commerciale
