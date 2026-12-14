@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Orme concept B">
+<rect width="400" height="400" rx="72" fill="#0a0f14"/>
+<!-- traccia GPS che sale verso l'impronta -->
+<path d="M70 330C120 330 130 280 190 285C250 290 250 240 205 232" fill="none" stroke="#4fd1c5" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 26"/>
+<circle cx="70" cy="330" r="14" fill="#4fd1c5"/>
+<!-- impronta: tallone + avampiede + 4 dita -->
+<g fill="#fff" transform="rotate(18 230 190)">
+<path d="M200 245c-22-4-30-28-24-52 5-20 18-34 36-34s34 16 38 38c5 26-8 52-30 50-8-1-14-2-20-2z"/>
+<ellipse cx="190" cy="118" rx="16" ry="22" transform="rotate(-14 190 118)"/>
+<ellipse cx="228" cy="104" rx="14" ry="20"/>
+<ellipse cx="262" cy="116" rx="12" ry="18" transform="rotate(12 262 116)"/>
+<ellipse cx="285" cy="142" rx="10" ry="15" transform="rotate(26 285 142)"/>
+</g>
+</svg>
