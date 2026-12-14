@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" fill="none" role="img" aria-label="Orme">
+<style>
+.halo{transform-box:view-box;transform-origin:60px 60px;animation:pulse 2.4s ease-in-out infinite}
+.arrow{transform-box:view-box;transform-origin:60px 60px;animation:orient 4s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes pulse{0%,100%{transform:scale(1);fill-opacity:.2}50%{transform:scale(1.08);fill-opacity:.1}}
+@keyframes orient{0%,32%{transform:rotate(45deg)}44%{transform:rotate(-7deg)}50%{transform:rotate(2deg)}54%,84%{transform:rotate(0deg)}98%,100%{transform:rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.halo,.arrow{animation:none}.arrow{transform:rotate(0deg)}}
+</style><circle class="halo" cx="60" cy="60" r="54.44" fill="#16B8B0" fill-opacity="0.2"/><circle cx="60" cy="60" r="36" fill="#FFFFFF"/><circle cx="60" cy="60" r="30" fill="#16B8B0"/><g class="arrow"><path d="M75 24L60 12L45 24C49.74 22.62 54.77 21.88 60 21.88C65.23 21.88 70.27 22.62 75 24Z" fill="#16B8B0"/></g></svg>
