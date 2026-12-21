@@ -17,6 +17,7 @@ class Uploader(ctx: Context) {
     private val chunk = 100       // il server accetta al massimo 120 punti per richiesta
     @Volatile var lastError: String? = null
     @Volatile var lastSuccess = 0L
+    @Volatile var battery: Int? = null   // solo per le uscite (allenamento / escursione)
 
     init { try { JSONArray(file.readText()).let { a -> for (i in 0 until a.length()) queue.add(a.getJSONObject(i)) } } catch (_: Exception) {} }
 
@@ -50,12 +51,13 @@ class Uploader(ctx: Context) {
         c.requestMethod = "POST"; c.connectTimeout = 15000; c.readTimeout = 20000; c.doOutput = true
         c.setRequestProperty("Authorization", "Bearer ${p.token}")
         c.setRequestProperty("Content-Type", "application/json")
-        c.outputStream.use { it.write(JSONObject().put("points", JSONArray(pts)).put("status", status).toString().toByteArray()) }
+        c.outputStream.use { it.write(JSONObject().put("points", JSONArray(pts)).put("status", status).apply { battery?.let { put("battery", it) } }.toString().toByteArray()) }
         val code = c.responseCode
         c.disconnect()
         when (code) {
             200 -> Result.OK
             401 -> { lastError = "Dispositivo non autorizzato"; Result.UNAUTHORIZED }
+            429 -> { lastError = "Server occupato"; Result.RETRY }   // invio troppo ravvicinato: i punti restano in coda
             410 -> { lastError = "Gara conclusa"; Result.RACE_ENDED }
             400 -> { lastError = "Dati rifiutati dal server"; Result.OK }  // blocco non valido: si scarta
             else -> { lastError = "Server non disponibile"; Result.RETRY }

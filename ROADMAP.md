@@ -64,7 +64,7 @@ Prossimi passi, in ordine:
 2. ~~Logo in Figma~~ **Fatto (14/12/2026):** logo, wordmark in Krona One, varianti scure e animazione in Figma e in `public/brand/`; applicati a sito e app.
 3. ~~Unione con il branch del coordinamento~~ **Fatto (14/12/2026):** tutti i rami uniti in `main` con la PR #4; pacchetto `it.orme.live`.
 4. **Fatto (21/12/2026), da provare con l'app:** ~~Server per Allenamento ed Escursione~~ (`server/activities.js`, `docs/API.md`, 9 test). Restano i testi visibili da approvare. Dettagli originali: attività con una sola persona, scadenza 12 ore prolungabile, «Termina» che cancella tutto, invio meno frequente (allenamento ~10 s/30 s, escursione ~60 s/2 min), GPX facoltativo, quota e coordinate, zona privata in allenamento. Testi da approvare. Vedi `docs/proposta-attivita.md` (sul branch del coordinamento).
-5. **Flusso nell'app per l'Allenamento**, poi l'Escursione; prova di 3 ore a schermo spento.
+5. **Flusso nell'app per Allenamento ed Escursione:** scritto il 21/12 (`TrainActivity`, `Outing.kt`), mai compilato né provato. Da fare: prova in Android Studio, poi prova di 3 ore a schermo spento su telefono vero.
 6. **Sito:** pagina di avvio dell'attività, pagina live adattata, privacy e condizioni aggiornate.
 7. **Notifiche Firebase** per chi segue (partenza, checkpoint, arrivo, segnale perso; rientro in ritardo) e «prolunga» nell'app.
 8. **Chiusura per la pubblicazione:** chiave di firma, primo APK, prova su telefono vero, Play Store (`docs/android-distribuzione.md`). Il pacchetto non si cambia più dopo la pubblicazione.

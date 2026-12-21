@@ -35,4 +35,49 @@
     <string name="event_ended">Gara conclusa</string>
     <!-- Da confermare: stesso testo già usato nella schermata Runner -->
     <string name="scanner_unavailable">Scanner non disponibile su questo telefono: incolla il link nel campo.</string>
+
+    <!-- Allenamento / Escursione: testi approvati dal responsabile (21/12/2026) -->
+    <string name="train_title">Il tuo allenamento</string>
+    <string name="train_name_hint">Nome dell\'allenamento</string>
+    <string name="hike_name_hint">Nome dell\'uscita</string>
+    <string name="train_gpx">Aggiungi un percorso GPX (facoltativo)</string>
+    <string name="hike_return">Rientro previsto (facoltativo)</string>
+    <string name="hike_return_note">Se l\'orario passa e non hai terminato, chi ti segue vedrà un avviso.</string>
+    <string name="continue_btn">Continua</string>
+    <string name="consent_title">Prima di iniziare</string>
+    <string name="consent_body">Chi riceve il tuo link vedrà la tua posizione in diretta. Non nascondiamo le zone che attraversi, tranne i primi e gli ultimi 200 metri del percorso. I dati si cancellano quando premi «Termina» o dopo 12 ore.</string>
+    <string name="consent_check1">Ho capito e do il consenso a condividere la mia posizione.</string>
+    <string name="consent_check2">Ho almeno 18 anni.</string>
+    <string name="start_btn">Inizia</string>
+    <string name="sharing_active">Condivisione attiva</string>
+    <string name="share_hint">Manda questo link a chi vuoi che ti segua.</string>
+    <string name="share_btn">Condividi il link</string>
+    <string name="copy_btn">Copia il link</string>
+    <string name="ends_in">Finisce tra %1$s</string>
+    <string name="new_link">Nuovo link</string>
+    <string name="new_link_confirm">Il vecchio link smetterà di funzionare. Continuare?</string>
+    <string name="end_btn">Termina condivisione</string>
+    <string name="warn30">La condivisione finisce tra 30 minuti.</string>
+    <string name="extend_btn">Prolunga di 12 ore</string>
+    <string name="let_end">Lascia finire</string>
+    <string name="extended">Prolungata: ora finisce alle %1$s.</string>
+    <string name="end_title">Terminare la condivisione?</string>
+    <string name="end_body">Posizioni, link e nome verranno cancellati subito.</string>
+    <string name="end_confirm">Termina</string>
+    <string name="save_q">Vuoi salvare il percorso sul telefono prima di cancellarlo?</string>
+    <string name="save_gpx">Salva GPX</string>
+    <string name="no_thanks">No, grazie</string>
+    <string name="outing_ended">Condivisione terminata. Dati cancellati.</string>
+    <string name="outing_no_net">Nessuna rete. Invierò i punti appena torna il segnale.</string>
+    <string name="outing_no_gps">GPS spento o senza segnale.</string>
+    <string name="outing_gone">Condivisione scaduta. Dati cancellati.</string>
+    <string name="battery_fmt">Batteria: %1$d%%</string>
+    <!-- DA CONFERMARE (non ancora approvati): errori -->
+    <string name="err_connect">Non riesco a collegarmi. Riprova.</string>
+    <string name="err_gpx">File GPX non valido.</string>
+    <string name="err_gps_off">Il GPS del telefono è spento. Attivalo e riprova.</string>
+    <string name="err_no_perm">Senza il permesso di posizione non posso condividere. Abilitalo in Impostazioni → App → Orme Live → Autorizzazioni.</string>
+    <!-- Notifica (già presente nel flusso Runner) -->
+    <string name="notif_title">Orme Live: posizione condivisa</string>
+    <string name="notif_text">Tocca per aprire e interrompere</string>
 </resources>

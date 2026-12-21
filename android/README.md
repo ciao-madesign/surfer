@@ -8,7 +8,7 @@ App nativa per il corridore: invia la posizione GPS a Orme anche a schermo spent
 - `HomeActivity`: scelta dell'ingresso (Gara, Allenamento / Escursione, Segui); ricorda l'ultima scelta e la riapre da sola. «Torna alla scelta» è in ogni schermata di ruolo.
 - `RunnerActivity` (ingresso «Gara»): il corridore (collegamento, consenso, condivisione). Un link `/track` lo apre direttamente.
 - `ViewerActivity` (ingresso «Segui»; fase C, prima parte): elenco «Eventi»; si aggiunge da link incollato, QR o aprendo un link `/live`; si rimuove con il cestino rosso (con conferma). `EventActivity` mostra la gara dentro l'app (pagina `/live` del sito in una vista web, limitata al nostro dominio). Le notifiche (Firebase) sono la seconda parte della fase C.
-- `TrainActivity` (ingresso «Allenamento / Escursione»): per ora solo scelta della modalità e avviso, senza funzioni. `OrganizerActivity`: non più raggiungibile dalla schermata iniziale; l'organizzatore usa il sito (`/gestisci`).
+- `TrainActivity` (ingresso «Allenamento / Escursione»): scelta modalità → nome (+ GPX, + rientro previsto in escursione) → consenso → condivisione attiva (link, nuovo link, prolunga, termina con salvataggio GPX). Usa `Outing.kt` (stato e chiamate a `/api/activity`) e lo stesso `TrackingService` delle gare, con frequenze fisse (allenamento 10 s/30 s, escursione 60 s/2 min). `OrganizerActivity`: non più raggiungibile dalla schermata iniziale; l'organizzatore usa il sito (`/gestisci`).
 - `BaseActivity`: grafica comune; `Role`: ruolo salvato; testi della schermata iniziale in `res/values/strings.xml`.
 
 ## Come funziona (corridore)
