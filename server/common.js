@@ -1,7 +1,7 @@
 // Parti condivise dai moduli: lettura gare, durata, autenticazione, validazioni e vista pubblica di gare e corridori.
 import { HttpError, bad, token, shortId, sha256, safeEqual, hmac } from './util.js';
 import { buildCourse, project, haversine, encodePoint, decodePoint, runnerStats } from './geo.js';
-import { DAY, KEEP_AFTER_END, SAFETY_TTL, DRAFT_TTL, LIVE_TTL, MAX_PARTICIPANTS, CONSENT_VERSION, MAX_HISTORY, STALE_MS, MAX_BATCH, RATE_PER_MIN, IP_PER_MIN, ANON_REPORT_DAYS, AUTO_END_HOURS, MAX_ACC, MAX_SPEED, MAX_ANOM, OFF_COURSE_M, MAX_PROG_ANOM, COLORS, STATUS_LABEL } from './config.js';
+import { DAY, KEEP_AFTER_END, SAFETY_TTL, DRAFT_TTL, LIVE_TTL, MAX_PARTICIPANTS, CONSENT_VERSION, MAX_HISTORY, STALE_MS, MAX_BATCH, RATE_PER_MIN, IP_PER_MIN, ANON_REPORT_DAYS, AUTO_END_HOURS, MAX_ACC, MAX_SPEED, MAX_ANOM, OFF_COURSE_M, MAX_PROG_ANOM, COLORS, STATUS_LABEL, ENDED_NOTICE } from './config.js';
 
 export function createCommon({ repo, env, now }) {
   const courseCache = new Map();  // cache per istanza (lambda "calda"), 60 s
@@ -13,8 +13,10 @@ export function createCommon({ repo, env, now }) {
     return m;
   }
   // Durata di gara, link e chiavi collegate: dipende dalla fase (stesse regole per il link di chi segue).
+  // Le attività (Allenamento/Escursione) hanno una scadenza propria: `expiresAt`, poi 10 minuti di avviso dopo «Termina».
   const lifeTtl = (m) => {
-    const end = m.status === 'ended' ? m.endedAt + KEEP_AFTER_END * 1000
+    const end = m.kind ? (m.status === 'ended' ? m.endedAt + ENDED_NOTICE * 1000 : m.expiresAt)
+      : m.status === 'ended' ? m.endedAt + KEEP_AFTER_END * 1000
       : m.status === 'live' ? (m.startedAt ?? now()) + LIVE_TTL * 1000 : m.createdAt + DRAFT_TTL * 1000;
     return Math.max(60, Math.ceil((end - now()) / 1000));
   };

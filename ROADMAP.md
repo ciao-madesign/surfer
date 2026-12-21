@@ -13,7 +13,7 @@ Regola guida: la soluzione più semplice, gratuita e a basso rischio. Ordine di 
 5. Contatto: sostituire `ciao.madesign@gmail.com` con una casella dedicata.
 
 **Da decidere prima della beta**
-6. Dominio definitivo (`orme.it` o `orme.live`, non comprati). Oggi sito, app e immagine social usano `surfer-eta.vercel.app`; cambiarlo dopo la pubblicazione rompe i link condivisi.
+6. Dominio definitivo (`orme.it` o `orme.live`, non comprati; si compra quando il prototipo è pronto). Elenco dei file da cambiare: `docs/cambio-dominio.md`. Oggi sito, app e immagine social usano `surfer-eta.vercel.app`; cambiarlo dopo la pubblicazione rompe i link condivisi.
 7. Controlli su nome, marchio, store e profili social.
 8. Regione di Upstash, conservazione di log e backup, licenze delle mappe, Vercel Hobby (solo uso non commerciale).
 9. Opacità della trama di sfondo (`public/css/app.css`, oggi 9%).
@@ -63,7 +63,7 @@ Prossimi passi, in ordine:
 1. **Prova di quello che c'è** in Android Studio (nuovo ZIP, sync, correzione di eventuali errori di compilazione, prova di ingressi ed Eventi).
 2. ~~Logo in Figma~~ **Fatto (14/12/2026):** logo, wordmark in Krona One, varianti scure e animazione in Figma e in `public/brand/`; applicati a sito e app.
 3. ~~Unione con il branch del coordinamento~~ **Fatto (14/12/2026):** tutti i rami uniti in `main` con la PR #4; pacchetto `it.orme.live`.
-4. **Server per Allenamento ed Escursione:** attività con una sola persona, scadenza 12 ore prolungabile, «Termina» che cancella tutto, invio meno frequente (allenamento ~10 s/30 s, escursione ~60 s/2 min), GPX facoltativo, quota e coordinate, zona privata in allenamento. Testi da approvare. Vedi `docs/proposta-attivita.md` (sul branch del coordinamento).
+4. **Fatto (21/12/2026), da provare con l'app:** ~~Server per Allenamento ed Escursione~~ (`server/activities.js`, `docs/API.md`, 9 test). Restano i testi visibili da approvare. Dettagli originali: attività con una sola persona, scadenza 12 ore prolungabile, «Termina» che cancella tutto, invio meno frequente (allenamento ~10 s/30 s, escursione ~60 s/2 min), GPX facoltativo, quota e coordinate, zona privata in allenamento. Testi da approvare. Vedi `docs/proposta-attivita.md` (sul branch del coordinamento).
 5. **Flusso nell'app per l'Allenamento**, poi l'Escursione; prova di 3 ore a schermo spento.
 6. **Sito:** pagina di avvio dell'attività, pagina live adattata, privacy e condizioni aggiornate.
 7. **Notifiche Firebase** per chi segue (partenza, checkpoint, arrivo, segnale perso; rientro in ritardo) e «prolunga» nell'app.

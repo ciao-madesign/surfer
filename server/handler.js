@@ -12,14 +12,16 @@ import { createFinish } from './finish.js';
 import { createRaces } from './races.js';
 import { createIngest } from './ingest.js';
 import { createViews } from './views.js';
+import { createActivities } from './activities.js';
 
 export function createHandler({ store, env = process.env, now = Date.now, archive = createArchive(env) }) {
   const repo = createRepo(store, { safetyTtl: SAFETY_TTL, maxHistory: MAX_HISTORY });   // unico punto che parla con il database live
   const common = createCommon({ repo, env, now });
   const finish = createFinish({ common, archive, env, now });
-  const races = createRaces({ common, finish, archive, env, now });
+  const activities = createActivities({ common, env, now });
+  const races = createRaces({ common, finish, archive, env, now, activities });
   const { ingest, overland, osmand, owntracks, gpslogger } = createIngest({ common, env, now });
-  const { live, courseRoute, stats } = createViews({ common, env, now });
+  const { live, courseRoute, stats, track } = createViews({ common, env, now, activities });
   const { ipId } = common, { report, cron } = finish, { publicCreate, adminRoutes, deviceMe, enroll, enrollInfo } = races;
 
   // ---------- smistamento ----------
@@ -41,7 +43,7 @@ const privateCache = (s) => ({ 'Cache-Control': `private, max-age=${s}` });
       // la CDN usa l'URL come chiave di cache: parametri in più servirebbero solo a saltarla
       // Parametri in più (anche quelli che l'hosting aggiunge nelle riscritture, come ?p=) si ignorano: contano solo i dati letti da `t`.
       // L'abuso della cache con parametri casuali è comunque frenato dal limite di richieste per IP qui sotto.
-      if (method === 'GET' && ['live', 'course', 'stats', 'report'].includes(route)) query = { t: query.t };
+      if (method === 'GET' && ['live', 'course', 'stats', 'report', 'track'].includes(route)) query = { t: query.t };
       if (route !== 'health' && route !== 'cron/archive' && !route.startsWith('demo/')) {
         ipk = `rl:ip${route.startsWith('device/') ? 'd' : ''}:${ipId(h)}:${Math.floor(now() / 60000)}`;
         const n = await repo.hit(ipk, 90);
@@ -58,6 +60,8 @@ const privateCache = (s) => ({ 'Cache-Control': `private, max-age=${s}` });
       if (route === 'enroll' && method === 'GET') return ok(await enrollInfo(h, query));
       if (route === 'enroll' && method === 'POST') return ok(await enroll(h, body, origin));
       if (route === 'device/positions' && method === 'POST') return ok(await ingest(h, body));
+      if (route === 'activity' && method === 'POST') return ok(await activities.create(h, body, origin));
+      if (parts[0] === 'activity') return ok(await activities.routes(method, parts[1], h, body));
       if (route === 'device/me' && (method === 'GET' || method === 'DELETE')) return ok(await deviceMe(h, method));
       if (route === 'device/consent' && method === 'POST') return ok(await deviceMe(h, 'POST', body));
       if (route === 'device/overland' && method === 'POST') return ok(await overland(h, query, body));
@@ -66,6 +70,7 @@ const privateCache = (s) => ({ 'Cache-Control': `private, max-age=${s}` });
       if (route === 'device/gpslogger' && (method === 'GET' || method === 'POST')) return ok(await gpslogger(h, query, body));
       if (method === 'GET' && route === 'live') return ok(await live(query, h), cache(5));
       if (method === 'GET' && route === 'course') return ok(await courseRoute(query, h), privateCache(60));
+      if (method === 'GET' && route === 'track') return ok(await track(query, h), cache(15));
       if (method === 'GET' && route === 'stats') return ok(await stats(query, h), cache(15));
       throw new HttpError(404, 'Non trovato');
     } catch (e) {
