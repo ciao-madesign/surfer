@@ -1,7 +1,7 @@
 // Ricezione delle posizioni dei corridori (browser/app) e adattatore per l'app Overland.
 import { HttpError, bad, token, shortId, sha256, safeEqual, hmac } from './util.js';
 import { buildCourse, project, haversine, encodePoint, decodePoint, runnerStats } from './geo.js';
-import { DAY, KEEP_AFTER_END, SAFETY_TTL, DRAFT_TTL, LIVE_TTL, MAX_PARTICIPANTS, CONSENT_VERSION, MAX_HISTORY, STALE_MS, MAX_BATCH, RATE_PER_MIN, IP_PER_MIN, ANON_REPORT_DAYS, AUTO_END_HOURS, MAX_ACC, MAX_SPEED, MAX_ANOM, OFF_COURSE_M, MAX_PROG_ANOM, BACK_KM, MAX_BACK_ANOM, COLORS, STATUS_LABEL } from './config.js';
+import { DAY, KEEP_AFTER_END, SAFETY_TTL, DRAFT_TTL, LIVE_TTL, MAX_PARTICIPANTS, CONSENT_VERSION, MAX_HISTORY, STALE_MS, MAX_BATCH, RATE_PER_MIN, IP_PER_MIN, ANON_REPORT_DAYS, AUTO_END_HOURS, MAX_ACC, MAX_SPEED, MAX_ANOM, OFF_COURSE_M, MAX_PROG_ANOM, BACK_KM, MAX_BACK_ANOM, COLORS, STATUS_LABEL, ACTIVITY_MIN_GAP_MS } from './config.js';
 
 export function createIngest({ common, env, now }) {
   const { repo, loadRace, lifeTtl, saveRace, loadCourse, expireRace, admin, authorize, bearer, viewer, num, text, parseCoursePoints,
@@ -48,6 +48,12 @@ export function createIngest({ common, env, now }) {
     })).sort((a, b) => a.t - b.t);
 
     const last = await repo.getLast(m.id, ref.pid);
+    // Attività: invii meno frequenti per contenere i costi (l'app raccoglie più punti e li manda insieme).
+    // Un'app modificata non può aggirarlo: gli invii troppo ravvicinati vengono rifiutati.
+    if (m.kind && last?.rcv && t - last.rcv < ACTIVITY_MIN_GAP_MS[m.kind]) {
+      throw new HttpError(429, `Invio troppo frequente: in questa modalità al massimo uno ogni ${Math.round(ACTIVITY_MIN_GAP_MS[m.kind] / 1000)} secondi`);
+    }
+    const bat = body?.battery == null ? (last?.bat ?? null) : Math.round(num(body.battery, 0, 100, 'batteria'));
     const fresh = pts.filter((p) => last?.t == null || p.t > last.t);   // idempotente: ignora i duplicati
     const course = await loadCourse(m.id);
     const cps = course ? m.checkpoints.filter((c) => c.auto) : [];
@@ -59,6 +65,8 @@ export function createIngest({ common, env, now }) {
     const rows = [], passSet = [], detSet = [], detDel = [];
     let km = last?.km ?? 0, fin = !!last?.fin, lastPt = last, off = last?.off ?? null;
     let anom = last?.anom ?? 0, progAnom = last?.panom ?? 0, backAnom = last?.banom ?? 0, rejected = stale;
+    // attività: distanza e dislivello cumulati (servono anche senza traccia GPX) e punto di partenza (zona privata)
+    let dist = last?.dist ?? 0, gain = last?.gain ?? 0, gref = last?.gref ?? null, s0 = last?.s0 ?? null;
     for (const p of fresh) {
       // 1) campioni inutilizzabili: precisione pessima, oppure salto di posizione impossibile
       if (p.acc != null && p.acc > MAX_ACC) { rejected++; continue; }
@@ -84,6 +92,11 @@ export function createIngest({ common, env, now }) {
           } else backAnom = 0;
         }
       }
+      if (m.kind) {
+        if (!s0) s0 = [p.lat, p.lon];
+        if (lastPt?.t != null) dist += haversine(lastPt.lat, lastPt.lon, p.lat, p.lon);
+        if (p.ele != null) { if (gref == null || p.ele < gref) gref = p.ele; else if (p.ele - gref >= 3) { gain += p.ele - gref; gref = p.ele; } }
+      }
       rows.push(encodePoint(p, km));
       lastPt = { t: p.t, lat: p.lat, lon: p.lon, ele: p.ele, acc: p.acc, km };
       if (course && km >= course.totalKm - 0.05) fin = true;
@@ -100,7 +113,8 @@ export function createIngest({ common, env, now }) {
         }
       }
     }
-    const rec = { ...(lastPt || { t: null }), status, rcv: t, fin, off, anom, panom: progAnom, banom: backAnom, n: (last?.n ?? 0) + rows.length };
+    const rec = { ...(lastPt || { t: null }), status, rcv: t, fin, off, anom, panom: progAnom, banom: backAnom, n: (last?.n ?? 0) + rows.length,
+      ...(m.kind ? { dist: Math.round(dist), gain: Math.round(gain), gref, s0, bat } : {}) };
     await repo.commitIngest(m.id, ref.pid, { rec, rows, passSet, detSet, detDel });
     console.log(JSON.stringify({ ev: 'ingest', race: m.id, p: ref.pid, got: pts.length, new: rows.length, rej: rejected, st: status }));
     return { ok: true, accepted: rows.length, rejected, duplicates: pts.length - fresh.length, raceStatus: m.status, serverTime: t };

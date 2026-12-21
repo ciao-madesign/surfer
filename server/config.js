@@ -24,3 +24,11 @@ export const MAX_BACK_ANOM = 8;    // …per tanti invii consecutivi (≈2 min i
 export const COLORS = ['#e91e63', '#2bb7da', '#f4c20d', '#34a853', '#8e24aa', '#ff7043', '#00bfa5', '#5c6bc0', '#c0ca33', '#d81b60', '#26c6da', '#8d6e63'];
 export const STATUS_LABEL = { waiting: 'In attesa', tracking: 'Segnale attivo', paused: 'In pausa',
   no_gps: 'Senza segnale GPS', offline: 'Senza connessione', finished: 'Gara conclusa' };
+// ---------- attività (Allenamento ed Escursione): una sola persona, nessun archivio ----------
+export const ACTIVITY_KINDS = ['training', 'hike'];
+export const ACTIVITY_HOURS = 12;          // durata dall'avvio; si prolunga di 12 ore alla volta
+export const ACTIVITY_MAX_DAYS = 7;        // tetto complessivo dall'avvio (come una gara avviata)
+export const ENDED_NOTICE = 600;           // s: dopo «Termina», il link mostra «Attività conclusa» per 10 minuti, senza dati
+export const ACTIVITY_MIN_GAP_MS = { training: 20000, hike: 90000 };   // invii più ravvicinati vengono rifiutati (app: 30 s e 2 min)
+export const PRIVACY_M = 200;              // allenamento: posizioni entro 200 m dal punto di partenza non si mostrano
+export const ACTIVITY_PER_DAY = 20;        // attività create al giorno per rete (le reti mobili sono condivise)

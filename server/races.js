@@ -3,7 +3,7 @@ import { HttpError, bad, token, shortId, sha256, safeEqual, hmac } from './util.
 import { buildCourse, project, haversine, encodePoint, decodePoint, runnerStats } from './geo.js';
 import { DAY, KEEP_AFTER_END, SAFETY_TTL, DRAFT_TTL, LIVE_TTL, MAX_PARTICIPANTS, CONSENT_VERSION, MAX_HISTORY, STALE_MS, MAX_BATCH, RATE_PER_MIN, IP_PER_MIN, ANON_REPORT_DAYS, AUTO_END_HOURS, MAX_ACC, MAX_SPEED, MAX_ANOM, OFF_COURSE_M, MAX_PROG_ANOM, COLORS, STATUS_LABEL } from './config.js';
 
-export function createRaces({ common, finish, archive, env, now }) {
+export function createRaces({ common, finish, archive, env, now, activities }) {
   const { repo, loadRace, lifeTtl, saveRace, loadCourse, expireRace, admin, authorize, bearer, viewer, num, text, parseCoursePoints,
     participantStatus, ipId, reportSecret, reportSig, reportToken, reportPath, pubParticipant, pubMeta } = common;
   const { endRace, retryArchive, applyRetention } = finish;
@@ -114,7 +114,10 @@ export function createRaces({ common, finish, archive, env, now }) {
     const m = await loadRace(ref.raceId);
     const p = m.participants.find((x) => x.id === ref.pid);
     if (!p) throw new HttpError(401, 'Dispositivo non autorizzato');
-    if (method === 'DELETE') { await removeParticipant(m, p); return { ok: true }; }
+    if (method === 'DELETE') {
+      if (m.kind) { await activities.end(m); return { ok: true }; }   // attività: cancellare i propri dati = terminare
+      await removeParticipant(m, p); return { ok: true };
+    }
     if (method === 'POST') {   // consenso del corridore: solo con questo gesto le sue posizioni vengono accettate
       if (m.status === 'ended') throw new HttpError(410, 'Gara conclusa');
       if (body?.accept !== true || body?.ageOk !== true) throw bad('Serve il consenso esplicito');

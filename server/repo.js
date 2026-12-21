@@ -35,6 +35,9 @@ export function createRepo(store, { safetyTtl, maxHistory }) {
       if (m.orgHash) ops.push(['SET', k.org(m.orgHash), m.id, 'EX', ttl]);
       await store.pipeline(ops);
     },
+    // prima scrittura di un'attività: solo la traccia (facoltativa); le attività non entrano nell'elenco delle gare attive
+    putCourse: (id, course, ttl) => store.cmd(['SET', k.course(id), JSON.stringify(course), 'EX', ttl]),
+    async getTrack(raceId, pid) { return store.cmd(['LRANGE', k.pos(raceId, pid), 0, -1]); },
     activeRaceIds: () => store.cmd(['SMEMBERS', 'races']),
     dropActive: (id) => store.cmd(['SREM', 'races', id]),
     archiveQueue: () => store.cmd(['SMEMBERS', 'archq']),

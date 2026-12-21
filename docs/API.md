@@ -45,6 +45,17 @@ Il codice del corridore è il «token» (QR, pagina di gestione o iscrizione). L
 
 Nota: in queste app il codice sta nell'indirizzo e può comparire nei log del provider; si cambia con «Nuovo QR code».
 
+## Attività (Allenamento ed Escursione)
+Una sola persona che si fa seguire, senza organizzatore. Il codice del dispositivo (`Authorization: Bearer`) serve sia per inviare le posizioni sia per gestire l'attività.
+- `POST /api/activity` — `{kind: "training"|"hike", name, accept: true, ageOk: true, returnAt?, course?: {points, name?}}`. Parte subito. Risposta: `activity`, `deviceToken`, `viewToken`, `viewPath` (`/live#…`), `pairing`. Al massimo 20 al giorno per rete.
+- `GET /api/activity` — stato per chi esce: scadenza, rientro previsto, punti ricevuti.
+- `POST /api/activity/extend` — +12 ore (al massimo 7 giorni dall'avvio).
+- `POST /api/activity/return` — `{returnAt}` (ms) oppure `null` per toglierlo.
+- `POST /api/activity/link` — nuovo link per chi segue; il vecchio smette di funzionare.
+- `POST /api/activity/end` — «Termina condivisione»: cancella subito posizioni, traccia, nome e codice. Il link mostra `status: "ended"` senza dati per 10 minuti, poi non funziona più. Anche `DELETE /api/device/me` termina l'attività.
+- Invio posizioni: `POST /api/device/positions` come per le gare, più `battery` (0–100) facoltativo. Invii più ravvicinati di **20 s** (allenamento) o **90 s** (escursione) ricevono 429: l'app deve raccogliere i punti e mandarli insieme (circa ogni 30 s e ogni 2 minuti).
+- Chi segue: `GET /api/live?t=` restituisce `race.kind`, `expiresAt`, `returnAt`, `overdue` e per la persona `last` (coordinate e quota), `battery`, `elapsedSec`, `distKm`, `gainM`, `avgKmh`, `privacy`. In allenamento le posizioni entro 200 m dalla partenza non escono (`privacy: true`, coordinate `null`). `GET /api/track?t=` restituisce il percorso fatto finora (`points: [[lat, lon, quota]]`, al massimo 1500 punti, senza la zona privata).
+
 ## Limiti
 120 richieste al minuto per rete (un accesso con credenziali sbagliate ne vale 6; le app dei corridori `device/*` hanno un limite di 600, per la stessa rete alla partenza), 30 al minuto per corridore, 120 punti per richiesta, 20 corridori (`MAX_PARTICIPANTS`) e 30 checkpoint per gara, 40 iscrizioni al giorno per rete. Superati: `429`.
 

@@ -3,7 +3,7 @@ import { HttpError, bad, token, shortId, sha256, safeEqual, hmac } from './util.
 import { buildCourse, project, haversine, encodePoint, decodePoint, runnerStats } from './geo.js';
 import { DAY, KEEP_AFTER_END, SAFETY_TTL, DRAFT_TTL, LIVE_TTL, MAX_PARTICIPANTS, CONSENT_VERSION, MAX_HISTORY, STALE_MS, MAX_BATCH, RATE_PER_MIN, IP_PER_MIN, ANON_REPORT_DAYS, AUTO_END_HOURS, MAX_ACC, MAX_SPEED, MAX_ANOM, OFF_COURSE_M, MAX_PROG_ANOM, COLORS, STATUS_LABEL } from './config.js';
 
-export function createViews({ common, env, now }) {
+export function createViews({ common, env, now, activities }) {
   const { repo, loadRace, lifeTtl, saveRace, loadCourse, expireRace, admin, authorize, bearer, viewer, num, text, parseCoursePoints,
     participantStatus, ipId, reportSecret, reportSig, reportToken, reportPath, pubParticipant, pubMeta } = common;
 
@@ -12,6 +12,7 @@ export function createViews({ common, env, now }) {
     const m = await viewer(query, headers);
     const course = await loadCourse(m.id);
     const last = await repo.getAllLast(m.id);
+    if (m.kind) return activities.liveView(m, last.p1 || null, course, participantStatus, STATUS_LABEL);
     const t = now();
     return { race: { name: m.name, status: m.status, startedAt: m.startedAt, endedAt: m.endedAt, totalKm: course?.totalKm ?? null, reportPath: reportPath(m) },
       participants: m.participants.map((p) => {
@@ -24,6 +25,9 @@ export function createViews({ common, env, now }) {
           remainingKm: l?.t != null && course ? Math.round(Math.max(0, course.totalKm - l.km) * 100) / 100 : null };
       }), serverTime: t };
   }
+
+  // percorso fatto finora (solo attività)
+  async function track(query, headers) { return activities.trackView(await viewer(query, headers)); }
 
   async function courseRoute(query, headers) {
     const m = await viewer(query, headers);
@@ -61,5 +65,5 @@ export function createViews({ common, env, now }) {
   }
 
 
-  return { live, courseRoute, stats };
+  return { live, courseRoute, stats, track };
 }
